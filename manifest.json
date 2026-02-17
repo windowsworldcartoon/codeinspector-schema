@@ -1,0 +1,250 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodeInspector Extension Manifest",
+  "description": "Manifest schema for CodeInspector extensions",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "description",
+    "main"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the extension (lowercase, no spaces)",
+      "pattern": "^[a-z0-9-]+$",
+      "minLength": 1,
+      "maxLength": 64,
+      "examples": [
+        "my-extension",
+        "code-formatter"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name for the extension",
+      "minLength": 1,
+      "maxLength": 128,
+      "examples": [
+        "My Extension",
+        "Code Formatter Pro"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of the extension",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d?)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "examples": [
+        "1.0.0",
+        "1.2.3-beta.1"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of what the extension does",
+      "minLength": 10,
+      "maxLength": 256,
+      "examples": [
+        "Adds custom code formatting options"
+      ]
+    },
+    "author": {
+      "type": "string",
+      "description": "Author name or organization",
+      "minLength": 1,
+      "maxLength": 128,
+      "examples": [
+        "John Doe",
+        "Acme Corporation"
+      ]
+    },
+    "license": {
+      "type": "string",
+      "description": "License identifier (SPDX)",
+      "examples": [
+        "MIT",
+        "Apache-2.0",
+        "GPL-3.0"
+      ]
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to the extension's homepage",
+      "examples": [
+        "https://github.com/user/my-extension"
+      ]
+    },
+    "repository": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "description": "Git repository URL"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "url"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "git",
+                "hg",
+                "svn",
+                "bzr"
+              ],
+              "description": "Type of repository"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Repository URL"
+            },
+            "directory": {
+              "type": "string",
+              "description": "Directory within the repository"
+            }
+          }
+        }
+      ],
+      "examples": [
+        "https://github.com/user/my-extension.git",
+        {
+          "type": "git",
+          "url": "https://github.com/user/my-extension"
+        }
+      ]
+    },
+    "bugs": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to the bug tracker"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Bug tracker URL"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "description": "Email for bug reports"
+            }
+          }
+        }
+      ]
+    },
+    "main": {
+      "type": "string",
+      "description": "Entry point file for the extension",
+      "examples": [
+        "index.js",
+        "dist/index.js"
+      ]
+    },
+    "keywords": {
+      "type": "array",
+      "description": "Search keywords for the extension",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      },
+      "maxItems": 20,
+      "examples": [
+        [
+          "formatter",
+          "code",
+          "style"
+        ]
+      ]
+    },
+    "categories": {
+      "type": "array",
+      "description": "Extension categories",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Formatters",
+          "Linters",
+          "Debuggers",
+          "Testing",
+          "Documentation",
+          "Snippets",
+          "Themes",
+          "Keymaps",
+          "Utilities",
+          "Other"
+        ]
+      },
+      "maxItems": 5,
+      "examples": [
+        [
+          "Formatters",
+          "Utilities"
+        ]
+      ]
+    },
+    "engines": {
+      "type": "object",
+      "description": "Engine compatibility requirements",
+      "properties": {
+        "codeinspector": {
+          "type": "string",
+          "description": "Minimum CodeInspector version",
+          "examples": [
+            "^1.0.0"
+          ]
+        },
+        "node": {
+          "type": "string",
+          "description": "Minimum Node.js version",
+          "examples": [
+            "^14.0.0"
+          ]
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "Runtime dependencies",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "devDependencies": {
+      "type": "object",
+      "description": "Development dependencies",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "scripts": {
+      "type": "object",
+      "description": "npm-style scripts",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "icon": {
+      "type": "string",
+      "description": "Path to extension icon file",
+      "examples": [
+        "icon.png",
+        "assets/icon.svg"
+      ]
+    }
+  },
+  "additionalProperties": true
+}
